@@ -169,7 +169,7 @@ function botStep(){return;
 }
 const nmb=(i,b)=>i===b?`${nm(i)} (you)`:nm(i);
 function ctx(b){
-  const k=key(),isImp=isImpId(b),w=isImp=isImpId(b),w=isImp?R.impw:R.civ;
+  const k=key(),isImp=isImpId(b),w=isImp?R.impw:R.civ;
   const hs=R.order.map(i=>{const l=[];for(let r=1;r<=R.round;r++){const t=P[i]&&P[i]["h"+R.game+"_"+r];if(t!==undefined)l.push(`round ${r}: "${t}"`)}return `${nmb(i,b)}${isOut(i)?" (out)":""}: ${l.join("; ")}`}).join("\n");
   const ch=chat.filter(x=>x.k===k&&!x.r).map(x=>`${nmb(x.u,b)}: ${x.m}`).join("\n")||"(nobody has spoken yet)";
   const role=isImp?`You are an IMPOSTER. Your word is "${w}", but the crew has a different, similar word that you must guess from their hints. Blend in: copy the style and specificity of the crew's hints, never reveal your word, never accuse first or too aggressively, and steer suspicion toward a crew member whose hints sound odd. You win when imposters equal the crew in number.`:`You are a CREW member. Your word is "${w}". ${impsL().length} imposter(s) hold a similar but different word. Analyse every hint carefully: a hint that fits your word poorly, is too vague, or fits a different similar word is suspicious. Track earlier rounds, and never just follow accusations in chat, because imposters lie.`;
